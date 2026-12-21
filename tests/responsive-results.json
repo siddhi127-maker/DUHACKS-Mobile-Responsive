@@ -1,0 +1,240 @@
+{
+  "results": [
+    {
+      "width": 280,
+      "height": 653,
+      "pass": true,
+      "overflow": false,
+      "offenders": [],
+      "flow": "true",
+      "modal": {
+        "width": 249,
+        "scrollWidth": 249,
+        "height": 627,
+        "viewportHeight": 653
+      },
+      "trackModal": true,
+      "names": true,
+      "stress": true
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "pass": true,
+      "overflow": false,
+      "offenders": [],
+      "flow": "true",
+      "modal": {
+        "width": 289,
+        "scrollWidth": 289,
+        "height": 542,
+        "viewportHeight": 568
+      },
+      "trackModal": true,
+      "names": true,
+      "stress": true
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "pass": true,
+      "overflow": false,
+      "offenders": [],
+      "flow": "true",
+      "modal": {
+        "width": 329,
+        "scrollWidth": 329,
+        "height": 774,
+        "viewportHeight": 800
+      },
+      "trackModal": true,
+      "names": true,
+      "stress": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "pass": true,
+      "overflow": false,
+      "offenders": [],
+      "flow": "true",
+      "modal": {
+        "width": 359,
+        "scrollWidth": 359,
+        "height": 818,
+        "viewportHeight": 844
+      },
+      "trackModal": true,
+      "names": true,
+      "stress": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "pass": true,
+      "overflow": false,
+      "offenders": [],
+      "flow": "true",
+      "modal": {
+        "width": 399,
+        "scrollWidth": 399,
+        "height": 884,
+        "viewportHeight": 932
+      },
+      "trackModal": true,
+      "names": true,
+      "stress": true
+    },
+    {
+      "width": 600,
+      "height": 800,
+      "pass": true,
+      "overflow": false,
+      "offenders": [],
+      "flow": "true",
+      "modal": {
+        "width": 569,
+        "scrollWidth": 569,
+        "height": 774,
+        "viewportHeight": 800
+      },
+      "trackModal": true,
+      "names": true,
+      "stress": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "pass": true,
+      "overflow": false,
+      "offenders": [],
+      "flow": "true",
+      "modal": {
+        "width": 633,
+        "scrollWidth": 633,
+        "height": 842,
+        "viewportHeight": 1024
+      },
+      "trackModal": true,
+      "names": true,
+      "stress": true
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "pass": true,
+      "overflow": false,
+      "offenders": [],
+      "flow": "true",
+      "modal": {
+        "width": 633,
+        "scrollWidth": 633,
+        "height": 844,
+        "viewportHeight": 1180
+      },
+      "trackModal": true,
+      "names": true,
+      "stress": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "pass": true,
+      "overflow": false,
+      "offenders": [],
+      "flow": "true",
+      "modal": {
+        "width": 633,
+        "scrollWidth": 633,
+        "height": 364,
+        "viewportHeight": 390
+      },
+      "trackModal": true,
+      "names": true,
+      "stress": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "pass": true,
+      "overflow": false,
+      "offenders": [],
+      "modal": {
+        "width": 633,
+        "scrollWidth": 633,
+        "height": 740,
+        "viewportHeight": 768
+      },
+      "trackModal": true,
+      "names": true,
+      "stress": true
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "pass": true,
+      "overflow": false,
+      "offenders": [],
+      "modal": {
+        "width": 633,
+        "scrollWidth": 633,
+        "height": 694,
+        "viewportHeight": 720
+      },
+      "trackModal": true,
+      "names": true,
+      "stress": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "pass": true,
+      "overflow": false,
+      "offenders": [],
+      "modal": {
+        "width": 633,
+        "scrollWidth": 633,
+        "height": 745,
+        "viewportHeight": 900
+      },
+      "trackModal": true,
+      "names": true,
+      "stress": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "pass": true,
+      "overflow": false,
+      "offenders": [],
+      "modal": {
+        "width": 633,
+        "scrollWidth": 633,
+        "height": 745,
+        "viewportHeight": 1080
+      },
+      "trackModal": true,
+      "names": true,
+      "stress": true
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "pass": true,
+      "overflow": false,
+      "offenders": [],
+      "modal": {
+        "width": 633,
+        "scrollWidth": 633,
+        "height": 745,
+        "viewportHeight": 1440
+      },
+      "trackModal": true,
+      "names": true,
+      "stress": true
+    }
+  ],
+  "errors": [],
+  "reducedMotion": true,
+  "rotation": true
+}

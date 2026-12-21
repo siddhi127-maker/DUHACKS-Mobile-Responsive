@@ -1,0 +1,30 @@
+
+name: Automatic Activity Commit
+
+on:
+  push:
+    branches:
+      - "**"
+
+permissions:
+  contents: write
+
+jobs:
+  generate-commit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configure Git identity
+        run: |
+          git config user.name "Naman-Punamiya"
+          git config user.email "namanpunamiya1@gmail.com"
+
+      - name: Generate empty commit
+        run: |
+          git commit --allow-empty -m "chore: automated activity update"
+          git push origin HEAD:${GITHUB_REF_NAME}

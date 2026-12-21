@@ -1,0 +1,286 @@
+/* Content-first safeguards. Keep after globals.css so legacy fixed-height rules
+   cannot clip new copy. See RESPONSIVE.md before adding sections. */
+:root { --page-gap: clamp(14px, 3vw, 40px); --nav-height: 64px; padding: 0; }
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: calc(var(--nav-height) + env(safe-area-inset-top) + 12px); }
+body { overflow-x: clip; overflow-wrap: anywhere; }
+img, video, canvas { max-width: 100%; }
+button, input, textarea, select { font: inherit; }
+:where(main, section, .in, article, form, fieldset) { min-width: 0; }
+:where(.in, .pn, .champ-grid, .rc, .rwd-podium-stage, .hero-content-stage) > * { min-width: 0; }
+:where(a, button, input, select, textarea, summary):focus-visible { outline: 3px solid var(--g); outline-offset: 4px; }
+.btn { max-width: 100%; text-align: center; justify-content: center; padding-block: 10px; white-space: normal; }
+nav { height: calc(var(--nav-height) + env(safe-area-inset-top)); padding-top: env(safe-area-inset-top); padding-left: max(12px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right)); }
+nav .nav-brand { min-height: 44px; }
+nav .nav-sponsor-btn, nav .nav-register-btn, .bgm-btn, #mb { min-height: 44px; min-width: 44px; }
+#mn { top: calc(var(--nav-height) + env(safe-area-inset-top)); max-height: calc(100dvh - var(--nav-height) - env(safe-area-inset-top)); padding-bottom: max(24px, env(safe-area-inset-bottom)); overscroll-behavior: contain; }
+.mn-status { flex-wrap: wrap; }
+.in { padding-left: max(var(--gut), env(safe-area-inset-left)); padding-right: max(var(--page-gap), env(safe-area-inset-right)); }
+.hero-sticky-stage { top: calc(var(--nav-height) + env(safe-area-inset-top)); }
+.hero-card-extra { max-height: calc(300px * var(--extra-p, 0)); }
+.hero-card-head, .hero-telemetry-card .grid-row { gap: 10px; flex-wrap: wrap; }
+.hero-hud-cluster { flex-wrap: wrap; }
+/* Track descriptions grow instead of becoming a hidden nested scroll area. */
+#tracks .pn { height: auto; min-height: 0; grid-template-rows: auto; }
+.pn-card-content { height: auto; }
+.pn-card-body { flex: 1 1 auto; overflow: visible; }
+.pn-actions { flex-wrap: wrap; }
+.pn-actions .btn, .pn-nav-controls .sk, .sel button, .fl button,
+#team .tm-nav-btn, #faq summary { min-height: 44px; }
+.sel { flex-wrap: wrap; overflow: visible; }
+.sel button, .fl button { max-width: 100%; white-space: normal; }
+/* The image owns its row; growing names/roles cannot cover it. */
+#team .tm .gc { height: auto; display: grid; grid-template-rows: auto minmax(190px, 1fr) auto; align-self: stretch; overflow: hidden; }
+#team .gc .bay { position: relative; inset: auto; writing-mode: horizontal-tb; transform: none; white-space: normal; max-height: none; overflow: visible; padding: 10px 58px 10px 12px; }
+#team .tm .gc .pic { position: relative; inset: auto; margin-left: 24px; min-height: 220px; grid-row: 2; }
+#team .tm .gc .n { grid-row: 2; grid-column: 1; position: relative; inset: auto; align-self: end; pointer-events: none; margin-left: 24px; }
+#team .tm .gc .pic { grid-column: 1; }
+#team .tm .gc .nm { position: relative; inset: auto; grid-row: 3; grid-column: 1; width: 100%; }
+#team .gc .nm .fn.fn-compact { white-space: normal; }
+#team .tm { scrollbar-width: thin; scroll-padding-inline: 4px; }
+#team .tm::-webkit-scrollbar { display: block; height: 6px; }
+.rwd-tagline, .rc-countdown { white-space: normal; }
+.rwd-trophy-stage { max-width: 100%; }
+.zz-box-top, .zz-foot, .rc-update, .final-footer { flex-wrap: wrap; }
+.zz-box-id { min-width: 0; }
+/* One scroll surface keeps headers, long copy, forms and footers reachable. */
+.ps-modal-backdrop { padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
+.ps-modal-card { max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; }
+.ps-modal-header, .ps-modal-body, .ps-modal-footer { flex-shrink: 0; }
+.ps-modal-body { overflow: visible; }
+.ps-modal-header { position: sticky; top: 0; z-index: 4; background: #111116; }
+.ps-modal-title { font-size: clamp(22px, 3.6vw, 42px); }
+.sponsor-form input, .sponsor-form select, .sponsor-form textarea { font-size: 16px; min-width: 0; max-width: 100%; }
+#intro { justify-content: safe center; }
+@media (max-width: 1180px) {
+  nav .nav-brand { margin-right: auto; }
+}
+@media (max-width: 820px) {
+  .in { padding-inline: max(var(--page-gap), env(safe-area-inset-left)) max(var(--page-gap), env(safe-area-inset-right)); }
+  .hero-hud-org, .hero-hud-sep { display: inline; }
+  .zz-box-top { flex-wrap: wrap; }
+  .pn-actions { flex-wrap: wrap; }
+  .pn-actions .btn { flex: 1 1 160px; }
+  .pn-nav-controls { margin-left: auto; }
+}
+@media (max-width: 600px) {
+  /* Both actions remain available in the menu, at readable touch sizes. */
+  nav .nav-cta-group { display: none; }
+  nav .nav-brand { font-size: clamp(20px, 5vw, 28px); }
+  nav .nav-gdg-logo { height: 24px; }
+  #cur { display: none; }
+  .rwd-bounty-cards { grid-template-columns: 1fr; }
+}
+/* Flow layout retains all hero content and the car on compact/short viewports.
+   JS also enables it when future copy outgrows a desktop stage. */
+.hero[data-content-flow="true"] { height: auto; }
+.hero[data-content-flow="true"] .hero-sticky-stage { position: relative; top: auto; height: auto; min-height: 0; display: flex; flex-direction: column; align-items: stretch; padding: 20px 0 90px; }
+.hero[data-content-flow="true"] .hero-hud { position: relative; inset: auto; padding: 0 var(--page-gap); margin-bottom: 24px; flex-wrap: wrap; }
+.hero[data-content-flow="true"] .hero-content-stage { position: relative; inset: auto; width: 100%; padding: 0 var(--page-gap); grid-template-columns: minmax(0, 1fr); gap: 24px; pointer-events: auto; }
+.hero[data-content-flow="true"] .hero-title-word,
+.hero[data-content-flow="true"] .hero-copy-rest,
+.hero[data-content-flow="true"] .hero-telemetry-card { transform: none; opacity: 1; pointer-events: auto; will-change: auto; }
+.hero[data-content-flow="true"] .hero-telemetry-card { justify-self: start; max-width: 540px; }
+.hero[data-content-flow="true"] .hero-card-extra { max-height: none; opacity: 1; }
+.hero[data-content-flow="true"] .hero-card-extra-top { margin-bottom: 12px; }
+.hero[data-content-flow="true"] .hero-card-extra-bottom { margin-top: 8px; }
+.hero[data-content-flow="true"] .hero-car-wrapper { position: relative; inset: auto; order: 3; transform: none; width: min(84%, 740px); margin: 32px auto 0; will-change: auto; }
+.hero[data-content-flow="true"] .hero-launch-cue { position: relative; inset: auto !important; transform: none; order: 4; margin: 20px auto 0; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .hero[data-content-flow="true"] .hero-launch-cue { display: none; } }
+
+.hero[data-content-flow="true"] .hero-car-wrapper { transform: translateX(var(--car-x, 0px)); }
+@media (prefers-reduced-motion: reduce) {
+  .hero[data-content-flow="true"] .hero-car-wrapper { transform: none; }
+}
+/* Reserve the racing rail's gutter so it never crosses readable hero text. */
+.hero[data-content-flow="true"] .hero-content-stage,
+.hero[data-content-flow="true"] .hero-hud { padding-left: max(var(--gut), env(safe-area-inset-left)); }
+#pod { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr); }
+#pod > div { height: auto; min-width: 0; gap: 16px; transition: min-height 1.1s ease; }
+#pod.go .p1 { min-height: clamp(265px, 32vh, 460px); }
+#pod.go .p2 { min-height: clamp(190px, 24vh, 300px); }
+#pod.go .p3 { min-height: clamp(145px, 18vh, 210px); }
+.podium-meta { overflow-wrap: anywhere; }
+@media (max-width: 360px) {
+  .hero-actions { width: 100%; }
+  .hero-actions .btn { width: 100%; }
+  .hero-telemetry-card { padding-inline: 8px; }
+  .hero-hud-telemetry { gap: 5px; }
+}
+.sponsor-form { flex: none; overflow: visible; }
+
+/* --------------------------------------------------------------------------
+   DUHacks 6.0 responsive pass — phone, tablet and compact laptop layouts.
+   Keep this block last so it safely overrides desktop-first section styling. */
+:root { --page-gap: clamp(14px, 4vw, 32px); }
+html { -webkit-text-size-adjust: 100%; }
+body { min-width: 320px; }
+section[id] { scroll-margin-top: calc(var(--nav-height) + env(safe-area-inset-top) + 16px); }
+button, a { -webkit-tap-highlight-color: transparent; }
+svg { max-width: 100%; }
+
+@media (max-width: 1180px) {
+  nav .ls, nav #st { display: none; }
+  nav .nav-cta-group { display: none; }
+  nav #mb { display: inline-flex; align-items: center; justify-content: center; }
+}
+
+@media (max-width: 820px) {
+  :root { --nav-height: 60px; }
+  .in { width: 100%; padding-inline: var(--page-gap); }
+  .hero-content-stage { grid-template-columns: minmax(0, 1fr) !important; }
+  .hero-title-word { max-width: 100%; font-size: clamp(3.2rem, 12vw, 7rem); }
+  .hero-actions { flex-wrap: wrap; gap: 10px; }
+  .hero-actions .btn { flex: 1 1 150px; }
+  .hero-car-wrapper { max-width: 100%; }
+  .champ-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .rc { width: 100%; min-width: 0; }
+  #pod { grid-template-columns: minmax(0, 1fr) !important; align-items: end; gap: 12px; }
+  #pod > div, #pod.go .p1, #pod.go .p2, #pod.go .p3 { min-height: 0; height: auto; }
+  #pod > div { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: center; text-align: left; padding: 14px; }
+  #pod > div > * { min-width: 0; }
+  .timeline-header-row { flex-wrap: wrap; gap: 12px; }
+  .zz-box { min-width: 0; }
+  .sponsor-form-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .final-footer { gap: 16px; }
+}
+
+@media (max-width: 600px) {
+  nav { gap: 8px; }
+  nav .nav-brand { gap: 7px; font-size: clamp(19px, 5.2vw, 25px); white-space: nowrap; }
+  nav .nav-gdg-logo { width: auto; max-width: 42px; height: 24px; object-fit: contain; }
+  nav #bgm-toggle { margin-left: auto; padding-inline: 8px; }
+  nav .bgm-lbl { display: none; }
+  #mn { left: 0; right: 0; width: 100%; }
+  #mn a, #mn button { min-height: 48px; }
+  .hero[data-content-flow="true"] .hero-sticky-stage { padding-top: 18px; padding-bottom: 64px; }
+  .hero[data-content-flow="true"] .hero-hud { padding-inline: var(--page-gap); }
+  .hero[data-content-flow="true"] .hero-content-stage { padding-inline: var(--page-gap); }
+  .hero-title-word { font-size: clamp(2.8rem, 15vw, 5.5rem); line-height: .88; letter-spacing: -.035em; }
+  .hero-copy-rest { font-size: 14px; line-height: 1.65; }
+  .hero-telemetry-card { width: 100%; max-width: 100%; }
+  .hero-car-wrapper { width: 100% !important; margin-top: 20px !important; }
+  .hero-actions { width: 100%; }
+  .hero-actions .btn { flex: 1 1 100%; width: 100%; }
+  .timeline-section { padding-inline: var(--page-gap); }
+  .zz-box { padding: 14px; }
+  .zz-box-top { align-items: flex-start; }
+  .zz-foot { gap: 8px; }
+  .sel, .fl { gap: 8px; }
+  .sel button, .fl button { flex: 1 1 auto; }
+  #tracks .pn { width: 100%; }
+  .pn-actions .btn { flex: 1 1 100%; width: 100%; }
+  #team .tm { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding-bottom: 12px; }
+  #team .tm .gc { flex: 0 0 min(82vw, 340px); scroll-snap-align: center; }
+  #team .tm-mobile-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+  #pod > div { grid-template-columns: 54px minmax(0, 1fr); }
+  .sponsors-tier-head { flex-wrap: wrap; gap: 8px; }
+  .rwd-bounty-cards { grid-template-columns: minmax(0, 1fr) !important; }
+  .final-footer { flex-direction: column; align-items: flex-start; }
+  .ps-modal-backdrop { align-items: flex-end; }
+  .ps-modal-card { width: 100%; max-width: 100%; border-radius: 18px 18px 0 0; }
+  .ps-modal-footer { flex-wrap: wrap; }
+  .ps-modal-footer .btn { flex: 1 1 100%; }
+}
+
+@media (max-width: 380px) {
+  :root { --page-gap: 12px; }
+  nav .nav-brand { font-size: 18px; }
+  nav .nav-gdg-logo { max-width: 34px; }
+  .hero-title-word { font-size: clamp(2.55rem, 14vw, 3.6rem); }
+  .hero-hud-telemetry { flex-wrap: wrap; }
+  .hero-telemetry-card { padding: 12px; }
+  .pn-actions .btn, .hero-actions .btn { min-width: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* Additional compact-device refinement: denser layouts and readable controls. */
+@media (max-width: 820px) {
+  .champ-section { padding-block: clamp(44px, 8vw, 68px); }
+  .champ-grid { gap: 16px; }
+  .champ-paddock, .champ-copy-card { min-width: 0; }
+  .champ-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .timeline-section { padding-block: 48px; }
+  .timeline-header-row > * { min-width: 0; }
+  .sg { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .sg.sg-title { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sg .sg-card { min-width: 0; padding: 10px; }
+  .sg-title .sg-card { min-height: 120px; padding: 14px; }
+  .sg-title .sg-logo-box { height: 82px; padding: 10px; }
+  .sg-name { max-width: 100%; overflow-wrap: anywhere; text-align: center; }
+  .final-grid-inner { padding-block: 36px; }
+  .final-grid-card { min-width: 0; padding: clamp(18px, 4vw, 30px); }
+  .final-title { font-size: clamp(32px, 7vw, 58px); line-height: 1; }
+  .final-subtitle { font-size: 14px; line-height: 1.65; }
+}
+@media (max-width: 600px) {
+  section[id] { scroll-margin-top: 72px; }
+  .champ-section { padding-block: 42px; }
+  .champ-header { align-items: flex-start; }
+  .champ-title { font-size: clamp(34px, 10vw, 48px); line-height: .98; }
+  .champ-grid { margin-top: 22px; }
+  .champ-paddock { padding: 10px; }
+  .champ-copy-card { padding: 16px !important; }
+  .champ-desc { font-size: 14px; line-height: 1.65; }
+  .champ-pillars { grid-template-columns: minmax(0, 1fr) !important; }
+  .champ-stats { gap: 8px; }
+  .champ-stat-card { padding: 12px 10px; }
+  .champ-stat-val { font-size: clamp(22px, 7vw, 32px); }
+  .sel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .sel button { width: 100%; min-width: 0; }
+  .pn { border-radius: 8px; }
+  .pn-card-content { padding: 16px !important; }
+  .pn-ps-title { font-size: clamp(20px, 6vw, 28px); line-height: 1.12; }
+  .pn-ps-desc { font-size: 13px; line-height: 1.65; }
+  .pn-tech-tags { flex-wrap: wrap; }
+  .timeline-header { padding-bottom: 20px; }
+  .timeline-h2 { font-size: clamp(34px, 10vw, 52px); line-height: .98; }
+  .timeline-subline { font-size: 12px; line-height: 1.6; }
+  .zz-box { width: 100%; }
+  .fl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fl button { min-width: 0; width: 100%; }
+  .rc { padding: 14px !important; }
+  .rc-countdown { font-size: clamp(26px, 8vw, 40px); }
+  .sponsors-tier-head { align-items: flex-start; }
+  .sg, .sg.sg-gold, .sg.sg-silver, .sg.sg-bronze { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .sg.sg-title { grid-template-columns: minmax(0, 1fr); }
+  .sg .sg-card { min-height: 92px; }
+  .sg-logo-box { height: 58px; padding: 8px; }
+  .sg-title .sg-card { min-height: 112px; }
+  .sg-title .sg-logo-box { height: 74px; }
+  .sg-name { font-size: 10px; line-height: 1.35; }
+  #team .tm { margin-inline: calc(var(--page-gap) * -1); padding-inline: var(--page-gap); }
+  #team .tm .gc { flex-basis: min(86vw, 330px); }
+  #faq { padding-block: 44px; }
+  #faq summary { padding: 14px 12px; line-height: 1.45; }
+  #faq details p { font-size: 13px; line-height: 1.65; }
+  .final-cta-row { align-items: stretch; flex-direction: column; }
+  .final-cta-btn { width: 100%; }
+  .final-date-chip { text-align: center; }
+  .final-footer { padding-block: 18px 24px; font-size: 10px; line-height: 1.6; }
+  .ps-modal-card { max-height: calc(100dvh - env(safe-area-inset-top)); }
+}
+@media (max-width: 380px) {
+  .sg, .sg.sg-gold, .sg.sg-silver, .sg.sg-bronze { grid-template-columns: minmax(0, 1fr); }
+  .sg .sg-card { min-height: 86px; }
+  .champ-stats, .sel, .fl { grid-template-columns: minmax(0, 1fr); }
+  .hero-hud, .hero-hud-cluster { gap: 8px; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero[data-content-flow="true"] .hero-sticky-stage { padding-block: 14px 48px; }
+  .hero-title-word { font-size: clamp(42px, 8vw, 68px); }
+  .champ-section, .timeline-section { padding-block: 32px; }
+  #mn { max-height: calc(100dvh - 60px); overflow-y: auto; }
+}
+
+
+/* Mobile-only: hide the decorative vertical racing route overlay.
+   Desktop/tablet layouts and all other hero styling remain unchanged. */
+@media (max-width: 600px) {
+  #trk {
+    display: none !important;
+  }
+}
